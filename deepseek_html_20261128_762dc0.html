@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b10">
+  <title>Rupezo · tap, earn & grow</title>
+  <style>
+    /* ---------- human, warm, tactile ---------- */
+    :root {
+      --bg: #041b0d;
+      --panel: #0b2c18;
+      --green: #6fcf4a;
+      --lime: #e6ff9a;
+      --muted: #b0d0b6;
+      --white: #f0f7ee;
+      --warm-glow: #d4ffa2;
+      --soft-border: rgba(175, 240, 140, 0.18);
+      --gold: #f5c542;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(147, 255, 113, 0.10), transparent 40%),
+        radial-gradient(ellipse at 85% 90%, rgba(151, 224, 113, 0.10), transparent 42%),
+        linear-gradient(155deg, #051a0e, #0b301b 55%, #031b0c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 340px; height: 340px;
+      border: 1px solid rgba(183, 255, 143, 0.07);
+      border-radius: 48% 52% 41% 59% / 53% 46% 54% 47%;
+      transform: rotate(25deg);
+      pointer-events: none;
+    }
+    body::before { top: -220px; left: -130px; }
+    body::after { right: -150px; bottom: -180px; transform: rotate(70deg); }
+    .wrap {
+      width: min(100%, 480px);
+      margin: 0 auto;
+      padding: 20px 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+    /* header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #f0ffe6;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #07270f;
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(145deg, #dcff8c, #75d44b);
+      box-shadow: 0 4px 14px rgba(115, 255, 65, 0.25);
+      transition: transform 0.1s;
+    }
+    .pill {
+      border: 1px solid rgba(185, 255, 143, 0.22);
+      color: #d0efc9;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      backdrop-filter: blur(2px);
+    }
+    /* hero */
+    .hero {
+      text-align: center;
+      padding: 8px 4px 12px;
+    }
+    .eyebrow {
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(36px, 9vw, 48px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+    }
+    h1 span {
+      color: #dcff8c;
+      text-shadow: 0 0 18px rgba(220, 255, 140, 0.3);
+    }
+    .intro {
+      color: #bbd9be;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 330px;
+      margin: 0 auto;
+      padding: 0 6px;
+      font-weight: 400;
+    }
+    /* balance card */
+    .balance {
+      margin: 22px 0 18px;
+      padding: 22px 18px 20px;
+      text-align: center;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #103b20, #0a2b14);
+      border: 1px solid rgba(178, 255, 139, 0.22);
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(2px);
+      transition: box-shadow 0.2s;
+    }
+    .balance-label {
+      color: #b6dbb6;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .amount {
+      margin: 6px 0 0;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      color: #e9ffb0;
+      line-height: 1.1;
+      text-shadow: 0 0 12px rgba(200, 255, 100, 0.25);
+      font-feature-settings: "tnum";
+    }
+    .unit {
+      color: #a8c5a8;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+    /* coin / click area */
+    .click-area {
+      text-align: center;
+      padding: 8px 0 16px;
+    }
+    .coin {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(circle at 30% 25%, #f2ffb0, #b6f56b 45%, #6ac93e 75%, #3e9c2e);
+      border: 6px solid rgba(230, 255, 190, 0.9);
+      box-shadow: 0 0 0 8px rgba(140, 255, 100, 0.08), 0 12px 30px -8px #00000066, inset 0 -6px 10px rgba(0, 50, 10, 0.3);
+      color: #153d0e;
+      font-size: 60px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.1s;
+      font-family: 'Inter', system-ui, sans-serif;
+      will-change: transform;
+    }
+    .coin:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 0 6px rgba(190, 255, 120, 0.15), 0 8px 20px -6px #00000088, inset 0 -3px 8px rgba(0, 40, 8, 0.4);
+      filter: brightness(1.04);
+      border-color: rgba(255, 255, 210, 0.95);
+    }
+    .coin:focus-visible {
+      outline: 3px solid #f2ffb0;
+      outline-offset: 6px;
+    }
+    .click-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      margin-bottom: 3px;
+      color: #e9ffe1;
+    }
+    .click-sub {
+      color: #b6d3b6;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    /* main button */
+    .earn-btn {
+      border: none;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 28px;
+      cursor: pointer;
+      color: #0e2c0c;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(105deg, #e9ffa0, #b1f56b);
+      box-shadow: 0 10px 24px -8px #87d84e80, 0 2px 0 0 #6cad38 inset;
+      transition: transform 0.12s, filter 0.15s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .earn-btn:active {
+      transform: translateY(2px);
+      filter: brightness(0.98);
+      box-shadow: 0 5px 16px -6px #87d84e80, 0 1px 0 0 #5a9e32 inset;
+    }
+    .earn-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    /* stats */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0 8px;
+    }
+    .stat {
+      padding: 16px 12px;
+      border: 1px solid var(--soft-border);
+      background: rgba(20, 55, 28, 0.5);
+      backdrop-filter: blur(3px);
+      border-radius: 22px;
+      transition: background 0.15s;
+    }
+    .stat small {
+      color: #a9c9a9;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #eaffc9;
+      letter-spacing: -0.3px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: #e2fadc;
+      letter-spacing: -0.1px;
+    }
+    /* task card */
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 14px;
+      border-radius: 24px;
+      background: rgba(17, 48, 25, 0.7);
+      border: 1px solid rgba(160, 230, 120, 0.15);
+      backdrop-filter: blur(2px);
+    }
+    .task-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(160, 255, 100, 0.1);
+      color: #d2ff9e;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .task-info {
+      flex: 1;
+    }
+    .task-info b {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1ffe8;
+      margin-bottom: 2px;
+    }
+    .task-info span {
+      color: #a6c9a6;
+      font-size: 11px;
+      font-weight: 400;
+    }
+    .task-reward {
+      color: #dcff8c;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(200, 255, 120, 0.08);
+      padding: 6px 10px;
+      border-radius: 30px;
+      white-space: nowrap;
+      border: 1px solid rgba(200, 255, 120, 0.15);
+    }
+    /* boost card */
+    .boost-card {
+      margin: 16px 0 8px;
+      padding: 16px 16px 14px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #153d22, #0e2e17);
+      border: 1px solid rgba(220, 255, 130, 0.22);
+      box-shadow: 0 8px 18px -10px #00000080;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(2px);
+    }
+    .boost-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .boost-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 18px;
+      background: rgba(210, 255, 130, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #dcff8c;
+    }
+    .boost-info b {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f0ffe4;
+      margin-bottom: 2px;
+    }
+    .boost-info span {
+      color: #aac9aa;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .boost-btn {
+      background: transparent;
+      border: 1.5px solid #c8f58a;
+      color: #d8ff9e;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200, 255, 120, 0.05);
+    }
+    .boost-btn:hover, .boost-btn:focus-visible {
+      background: rgba(200, 255, 120, 0.15);
+      border-color: #e3ffaa;
+      outline: none;
+    }
+    .boost-btn:active {
+      transform: scale(0.96);
+      background: rgba(200, 255, 120, 0.2);
+    }
+    .boost-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #789e6e;
+      color: #9dbb93;
+      background: transparent;
+    }
+    /* ----- withdrawal / UPI card ----- */
+    .withdraw-card {
+      margin: 18px 0 8px;
+      padding: 20px 18px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #0e3a1f, #0a2b14);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      box-shadow: 0 12px 28px -10px #000000aa, inset 0 1px 1px rgba(255, 220, 120, 0.1);
+      backdrop-filter: blur(3px);
+    }
+    .withdraw-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .withdraw-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 18px;
+      background: rgba(245, 197, 66, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: var(--gold);
+      border: 1px solid rgba(245, 197, 66, 0.2);
+    }
+    .withdraw-header b {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff3d1;
+      display: block;
+    }
+    .withdraw-header span {
+      font-size: 11px;
+      color: #c9b98a;
+      font-weight: 400;
+    }
+    .upi-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .upi-input-wrap .upi-symbol {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b8c9a8;
+      font-weight: 600;
+      font-size: 13px;
+      pointer-events: none;
+      letter-spacing: -0.2px;
+    }
+    .upi-input {
+      width: 100%;
+      padding: 14px 16px 14px 52px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(180, 220, 140, 0.2);
+      background: rgba(10, 35, 18, 0.9);
+      color: #f0ffe8;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'Inter', system-ui, sans-serif;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+    .upi-input:focus {
+      border-color: #c8f58a;
+      box-shadow: 0 0 0 3px rgba(200, 245, 138, 0.15);
+    }
+    .upi-input::placeholder {
+      color: #7f9a7f;
+      font-weight: 400;
+    }
+    .amount-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .amount-chip {
+      background: rgba(200, 255, 120, 0.08);
+      border: 1px solid rgba(200, 255, 120, 0.18);
+      color: #d4f5a8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .amount-chip:hover, .amount-chip.active {
+      background: rgba(200, 255, 120, 0.2);
+      border-color: #dcff8c;
+      color: #f0ffd0;
+    }
+    .withdraw-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 40px;
+      border: none;
+      background: linear-gradient(105deg, #f5d76e, #e8b830);
+      color: #1f2a06;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px #c9a020aa;
+      transition: transform 0.12s, filter 0.15s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .withdraw-btn:active {
+      transform: translateY(2px);
+      filter: brightness(0.96);
+      box-shadow: 0 4px 12px -4px #c9a020aa;
+    }
+    .withdraw-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .withdraw-note {
+      font-size: 10px;
+      color: #b8a87a;
+      margin-top: 10px;
+      line-height: 1.5;
+      text-align: center;
+      letter-spacing: 0.1px;
+    }
+    .withdraw-note b {
+      color: #ffd966;
+    }
+    /* demo notice */
+    .notice {
+      margin-top: 22px;
+      padding: 15px 16px;
+      border-radius: 22px;
+      background: rgba(215, 180, 80, 0.08);
+      border: 1px solid rgba(235, 200, 100, 0.25);
+      color: #eadbb5;
+      font-size: 11px;
+      line-height: 1.6;
+      backdrop-filter: blur(2px);
+      font-weight: 400;
+    }
+    .notice b {
+      color: #ffecbb;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      color: #739a7a;
+      font-size: 10px;
+      margin-top: 24px;
+      letter-spacing: 0.3px;
+    }
+    /* toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 22px;
+      border-radius: 60px;
+      background: #dcff8c;
+      color: #0e300e;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 12px 28px -8px #000000aa, 0 0 0 1px rgba(255, 255, 200, 0.5) inset;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      z-index: 10;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+      backdrop-filter: blur(4px);
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .toast.gold {
+      background: #f5d76e;
+      color: #1a2400;
+      box-shadow: 0 12px 28px -8px #000000aa, 0 0 0 1px rgba(255, 230, 120, 0.6) inset;
+    }
+    /* micro adjustments */
+    @media (max-width: 380px) {
+      .wrap { padding: 14px 0 22px; }
+      .amount { font-size: 46px; }
+      .coin { width: 132px; height: 132px; font-size: 52px; }
+      .balance { padding: 18px 12px; }
+      .task { padding: 12px; }
+      .boost-card { flex-wrap: wrap; justify-content: center; text-align: center; }
+      .boost-left { flex: 1 1 100%; justify-content: center; }
+      .withdraw-card { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        Rupezo
+      </div>
+      <div class="pill">tap • earn • grow</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">welcome to rupezo</div>
+      <h1>Tap. Earn.<br><span>Repeat.</span></h1>
+      <p class="intro">Every tap adds points to your balance. Simple, satisfying, and completely free. Start building your streak.</p>
+    </section>
+
+    <section class="balance" aria-live="polite">
+      <div class="balance-label">Your reward points</div>
+      <div class="amount" id="balance">0</div>
+      <div class="unit">Rupezo Points · demo balance</div>
+    </section>
+
+    <section class="click-area">
+      <button class="coin" id="coin" aria-label="Earn points">₹</button>
+      <div class="click-title">Give it a tap</div>
+      <div class="click-sub">Each tap adds 10 points to your balance</div>
+    </section>
+
+    <button class="earn-btn" id="earnBtn">tap to earn &nbsp;↗</button>
+
+    <section class="stats">
+      <div class="stat"><small>Total taps</small><strong id="clicks">0</strong></div>
+      <div class="stat"><small>Points per tap</small><strong>+10 pts</strong></div>
+    </section>
+
+    <!-- boost option -->
+    <div class="boost-card">
+      <div class="boost-left">
+        <div class="boost-icon">⚡</div>
+        <div class="boost-info">
+          <b>Boost next tap</b>
+          <span>Spend 50 points · next tap gives +20 instead of +10</span>
+        </div>
+      </div>
+      <button class="boost-btn" id="boostBtn" aria-label="Activate boost">use 50 pts ↗</button>
+    </div>
+
+    <!-- ----- UPI withdrawal option ----- -->
+    <div class="withdraw-card">
+      <div class="withdraw-header">
+        <div class="withdraw-icon">₹</div>
+        <div>
+          <b>Withdraw via UPI</b>
+          <span>Redeem points · 100 pts = ₹1 (demo)</span>
+        </div>
+      </div>
+
+      <div class="upi-input-wrap">
+        <span class="upi-symbol">UPI</span>
+        <input type="text" class="upi-input" id="upiInput" placeholder="yourname@upi" autocomplete="off" spellcheck="false" aria-label="UPI ID">
+      </div>
+
+      <div class="amount-row" id="amountRow">
+        <div class="amount-chip" data-points="100">100 pts</div>
+        <div class="amount-chip" data-points="500">500 pts</div>
+        <div class="amount-chip" data-points="1000">1000 pts</div>
+        <div class="amount-chip" data-points="max">Max</div>
+      </div>
+
+      <button class="withdraw-btn" id="withdrawBtn">withdraw to UPI &nbsp;↗</button>
+      <div class="withdraw-note"><b>Demo only</b> — no real money is transferred. Points are deducted in this browser.</div>
+    </div>
+
+    <div class="section-title">How it works</div>
+    <div class="task">
+      <div class="task-icon">↗</div>
+      <div class="task-info"><b>Tap the earn button</b><span>Collect points with each tap</span></div>
+      <div class="task-reward">+10 pts</div>
+    </div>
+
+    <div class="notice">
+      <b>Demo notice:</b> This is a front-end demonstration. Points are stored only in this browser and are not real money. Real cash rewards, withdrawals and secure balances require a verified backend and a genuine funded rewards system.
+    </div>
+    <footer>© 2026 Rupezo · earn • grow • achieve</footer>
+  </main>
+  <div class="toast" id="toast">+10 points added!</div>
+
+  <script>
+    (function() {
+      // ---------- elements ----------
+      const balanceEl = document.getElementById('balance');
+      const clicksEl = document.getElementById('clicks');
+      const earnBtn = document.getElementById('earnBtn');
+      const coin = document.getElementById('coin');
+      const toast = document.getElementById('toast');
+      const boostBtn = document.getElementById('boostBtn');
+      const upiInput = document.getElementById('upiInput');
+      const withdrawBtn = document.getElementById('withdrawBtn');
+      const amountRow = document.getElementById('amountRow');
+      const chips = amountRow.querySelectorAll('.amount-chip');
+
+      // ---------- state ----------
+      let balance = Number(localStorage.getItem('rupezo_demo_points')) || 0;
+      let clicks = Number(localStorage.getItem('rupezo_demo_clicks')) || 0;
+      let boostActive = false;
+      let selectedPoints = 100;   // default chip
+      let toastTimer;
+
+      // ---------- helpers ----------
+      function render() {
+        balanceEl.textContent = balance.toLocaleString('en-IN');
+        clicksEl.textContent = clicks.toLocaleString('en-IN');
+
+        // boost button state
+        boostBtn.disabled = (balance < 50 || boostActive);
+        if (boostActive) {
+          boostBtn.textContent = '⚡ boosted';
+        } else if (balance < 50) {
+          boostBtn.textContent = 'need 50 pts';
+        } else {
+          boostBtn.textContent = 'use 50 pts ↗';
+        }
+
+        // withdraw button state
+        const upiValid = /^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upiInput.value.trim());
+        const pointsValid = selectedPoints <= balance && selectedPoints > 0;
+        withdrawBtn.disabled = !(upiValid && pointsValid);
+
+        // update chip active state
+        chips.forEach(chip => {
+          const val = chip.dataset.points;
+          if (val === 'max') {
+            chip.classList.toggle('active', selectedPoints === balance && balance > 0);
+          } else {
+            chip.classList.toggle('active', Number(val) === selectedPoints);
+          }
+        });
+      }
+
+      function showToast(msg, gold = false) {
+        toast.textContent = msg;
+        toast.classList.toggle('gold', gold);
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+      }
+
+      // ---------- earn ----------
+      function earn() {
+        const reward = boostActive ? 20 : 10;
+        balance += reward;
+        clicks += 1;
+        if (boostActive) boostActive = false;
+
+        localStorage.setItem('rupezo_demo_points', balance);
+        localStorage.setItem('rupezo_demo_clicks', clicks);
+        render();
+        showToast(`+${reward} points added!`);
+      }
+
+      // ---------- boost ----------
+      function activateBoost() {
+        if (balance < 50 || boostActive) return;
+        balance -= 50;
+        boostActive = true;
+        localStorage.setItem('rupezo_demo_points', balance);
+        render();
+        showToast('⚡ boost active — next tap gives +20', true);
+      }
+
+      // ---------- withdraw ----------
+      function withdraw() {
+        const upi = upiInput.value.trim();
+        if (!/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) {
+          showToast('please enter a valid UPI ID', true);
+          return;
+        }
+        if (selectedPoints > balance) {
+          showToast('not enough points for this amount', true);
+          return;
+        }
+        if (selectedPoints <= 0) return;
+
+        // deduct points
+        balance -= selectedPoints;
+        localStorage.setItem('rupezo_demo_points', balance);
+        render();
+        showToast(`₹${(selectedPoints / 100).toFixed(2)} sent to ${upi} (demo)`, true);
+
+        // reset selection to default 100 if balance allows
+        selectedPoints = balance >= 100 ? 100 : (balance > 0 ? balance : 100);
+        upiInput.value = '';
+        render();
+      }
+
+      // ---------- chip selection ----------
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.points;
+          if (val === 'max') {
+            selectedPoints = balance;
+          } else {
+            selectedPoints = Number(val);
+          }
+          render();
+        });
+      });
+
+      // ---------- UPI input validation ----------
+      upiInput.addEventListener('input', render);
+
+      // ---------- attach listeners ----------
+      earnBtn.addEventListener('click', earn);
+      coin.addEventListener('click', earn);
+      boostBtn.addEventListener('click', activateBoost);
+      withdrawBtn.addEventListener('click', withdraw);
+
+      // ---------- initial paint ----------
+      render();
+    })();
+  </script>
+</body>
+</html>
